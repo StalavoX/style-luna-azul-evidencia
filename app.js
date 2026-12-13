@@ -1,5 +1,6 @@
 // Archivo principal de la aplicación: configuración de Express y servidor HTTP
 require('dotenv').config();
+const fs = require('fs');
 const path = require('path');
 const express = require('express');
 const cors = require('cors');
@@ -7,6 +8,7 @@ const morgan = require('morgan');
 
 const conectarBaseDatos = require('./config/database');
 const citaRutas = require('./routes/citaRoutes');
+const clienteRutas = require('./routes/clienteRoutes');
 
 // Inicialización de la aplicación Express
 const app = express();
@@ -21,11 +23,9 @@ app.use(morgan('dev')); // Registro de peticiones HTTP en consola
 app.use(express.json({ limit: '32kb' }));
 app.use(express.urlencoded({ extended: true, limit: '32kb' }));
 
-// Servir archivos estáticos del cliente (frontend) desde la carpeta 'public'
-app.use(express.static(path.join(__dirname, 'public')));
-
 // Registro de las rutas de la API REST
 app.use('/api/citas', citaRutas);
+app.use('/api/clientes', clienteRutas);
 
 // Ruta de diagnóstico del servicio
 app.get('/api/estado', (solicitud, respuesta) => {
@@ -34,6 +34,29 @@ app.get('/api/estado', (solicitud, respuesta) => {
         mensaje: 'Servicio Web de Style Luna Azul en funcionamiento.',
         fechaHora: new Date().toISOString()
     });
+});
+
+// Middleware para rutas API no encontradas (404)
+app.use('/api', (solicitud, respuesta) => {
+    return respuesta.status(404).json({
+        exito: false,
+        mensaje: 'La ruta de API solicitada no fue encontrada en este servidor.'
+    });
+});
+
+// Servir la compilación de React (dist) si existe, o la carpeta estática public
+const rutaDist = path.join(__dirname, 'dist');
+const rutaPublic = path.join(__dirname, 'public');
+const rutaEstaticos = fs.existsSync(path.join(rutaDist, 'index.html')) ? rutaDist : rutaPublic;
+app.use(express.static(rutaEstaticos));
+
+// Soporte para navegación SPA cuando está compilado el Front-End en React
+app.get('*', (solicitud, respuesta, siguiente) => {
+    const archivoEntrada = path.join(rutaEstaticos, 'index.html');
+    if (fs.existsSync(archivoEntrada)) {
+        return respuesta.sendFile(archivoEntrada);
+    }
+    return siguiente();
 });
 
 // Middleware para manejo de rutas no encontradas (404)

@@ -1,111 +1,107 @@
-# Style Luna Azul - Evidencia GA7-220501096-AA3-EV01
+# Style Luna Azul - Evidencias GA7-220501096-AA3-EV01 y GA7-220501096-AA4-EV03
 
 **Programa:** Análisis y Desarrollo de Software (ADSO) - SENA  
-**Evidencia:** GA7-220501096-AA3-EV01: *Codificación de módulos del software stand-alone, web y móvil.*  
+**Evidencias:**
+- **GA7-220501096-AA3-EV01:** *Codificación de módulos del software stand-alone, web y móvil.*
+- **GA7-220501096-AA4-EV03:** *Componente front-end del proyecto formativo y proyectos de clase (React JS).*  
 **Proyecto:** Sistema de Gestión para Salón y Spa "Style Luna Azul"
 
 ---
 
 ## 📁 Estructura del Proyecto
 
-El repositorio integra los componentes solicitados en la evidencia de aprendizaje:
-
 ```text
 ├── style-luna-azul-java/        # MÓDULO STAND-ALONE (Java Desktop + MySQL)
-│   ├── Cliente.java             # Modelo de entidad Cliente
-│   ├── ClienteDAO.java          # Objeto de acceso a datos (CRUD en MySQL)
-│   ├── Conexion.java            # Manejo de conexión JDBC
-│   ├── database.sql             # Script DDL de la base de datos MySQL
-│   └── Main.java                # Punto de entrada de prueba del módulo
+│   ├── Cliente.java
+│   ├── ClienteDAO.java
+│   ├── Conexion.java
+│   ├── database.sql
+│   └── Main.java
 │
-├── config/                      # MÓDULO WEB (Node.js + Express + MongoDB)
-│   └── database.js              # Conexión asíncrona a MongoDB con Mongoose
+├── config/                      # BACKEND (Node.js + Express + MongoDB)
+│   └── database.js
 ├── controllers/
-│   └── citaController.js        # Lógica de negocio y manejo de códigos HTTP (200, 201, 400, 404, 500)
+│   ├── citaController.js        # CRUD de citas (200, 201, 400, 404, 500)
+│   └── clienteController.js     # CRUD de clientes (200, 201, 400, 404, 500)
 ├── models/
-│   └── Cita.js                  # Esquema Mongoose con enum y timestamps
+│   ├── Cita.js                  # Esquema Mongoose para Citas
+│   └── Cliente.js               # Esquema Mongoose para Clientes
 ├── routes/
-│   └── citaRoutes.js            # Endpoints REST (GET, POST, PUT, DELETE)
-├── public/                      # FRONTEND WEB
-│   ├── index.html               # Interfaz semántica en HTML5 + Tailwind CSS
-│   └── app.js                   # Consumo de la API REST mediante fetch()
+│   ├── citaRoutes.js            # Endpoints /api/citas
+│   └── clienteRoutes.js         # Endpoints /api/clientes
+│
+├── src/                         # FRONT-END REACT JS + TAILWIND CSS (AA4-EV03)
+│   ├── components/
+│   │   ├── Navbar.jsx           # Navegación entre módulos de Citas y Clientes
+│   │   ├── CitaForm.jsx         # Formulario controlado de citas
+│   │   ├── CitaList.jsx         # Tabla y acciones de citas
+│   │   ├── ClienteForm.jsx      # Formulario controlado de clientes
+│   │   └── ClienteList.jsx      # Tabla y acciones de clientes
+│   ├── services/
+│   │   ├── httpHelper.js        # Manejo centralizado de respuestas y errores
+│   │   ├── citaService.js       # Consumo CRUD de /api/citas
+│   │   └── clienteService.js    # Consumo CRUD de /api/clientes
+│   ├── App.jsx                  # Componente raíz con estados y efectos
+│   ├── main.jsx                 # Punto de entrada React
+│   └── index.css                # Estilos Tailwind CSS
+│
+├── index.html                   # HTML raíz para Vite / React
+├── vite.config.js               # Configuración Vite + proxy /api
+├── app.js                       # Servidor Express (API REST + estáticos dist/)
 ├── .env.example                 # Plantilla de variables de entorno
-├── .gitignore                   # Exclusiones de Git
-├── app.js                       # Servidor Express y middlewares
-├── ENLACE_REPOSITORIO.txt       # Documento con enlaces a GitHub
-└── package.json                 # Dependencias y scripts de ejecución
+├── .gitignore                   # Exclusión de node_modules/, dist/, .env
+├── ENLACE_REPOSITORIO.txt       # Enlaces a GitHub
+└── package.json                 # Dependencias y scripts
 ```
 
 ---
 
-## 🚀 Puesta en Marcha del Módulo Web
+## 🚀 Puesta en Marcha
 
-### 1. Prerrequisitos
-- Node.js (versión 18 o superior)
-- MongoDB en ejecución local (`mongodb://localhost:27017`) o un cluster en MongoDB Atlas.
-
-### 2. Instalación de dependencias
+### 1. Instalación de dependencias
 ```bash
 npm install
 ```
 
-### 3. Configuración de entorno
-Copie la plantilla y ajuste los valores:
-```powershell
-Copy-Item .env.example .env
-```
-```env
-PORT=3000
-MONGODB_URI=mongodb://localhost:27017/style_luna_azul
-CORS_ORIGIN=http://localhost:3000
-```
-
-### 4. Ejecución del servidor
-Modo producción:
+### 2. Compilar el Front-End React JS para producción
 ```bash
-npm start
+npm run build
 ```
+Esto genera la carpeta `dist/`, la cual es servida automáticamente por Express al ejecutar `npm start`.
 
-Modo desarrollo (recarga automática con nodemon):
+### 3. Ejecución en modo desarrollo
+En una terminal (Backend Express):
+```bash
+npm run dev:server
+```
+En otra terminal (Front-End React con Vite en `http://localhost:5173`):
 ```bash
 npm run dev
 ```
 
-### 5. Acceso a la aplicación
-- **Aplicación Web:** [http://localhost:3000](http://localhost:3000)
-- **API REST de Citas:** [http://localhost:3000/api/citas](http://localhost:3000/api/citas)
+### 4. Ejecución integrada (Backend + Build de React en `http://localhost:3000`)
+```bash
+npm start
+```
 
 ---
 
-## 📡 Endpoints del API REST (`/api/citas`)
+## 📡 Endpoints del API REST
 
+### Citas (`/api/citas`) y Clientes (`/api/clientes`)
 | Método | Endpoint | Descripción | Código Éxito | Códigos Error |
 |---|---|---|---|---|
-| `GET` | `/api/citas` | Obtiene todas las citas | 200 OK | 500 |
-| `POST` | `/api/citas` | Agenda una nueva cita | 201 Created | 400, 500 |
-| `PUT` | `/api/citas/:id` | Actualiza los datos de una cita | 200 OK | 400, 404, 500 |
-| `DELETE` | `/api/citas/:id` | Elimina una cita existente | 200 OK | 400, 404, 500 |
+| `GET` | `/api/citas` / `/api/clientes` | Lista todos los registros | 200 OK | 500 |
+| `POST` | `/api/citas` / `/api/clientes` | Crea un nuevo registro | 201 Created | 400, 500 |
+| `PUT` | `/api/citas/:id` / `/api/clientes/:id` | Actualiza un registro por ID | 200 OK | 400, 404, 500 |
+| `DELETE` | `/api/citas/:id` / `/api/clientes/:id` | Elimina un registro por ID | 200 OK | 400, 404, 500 |
 
 ---
-
-## Trazabilidad del módulo
-
-| Artefacto | Implementación verificable |
-|---|---|
-| Gestión de citas | El modelo [Cita.js](models/Cita.js) representa los datos mostrados y editados por [index.html](public/index.html). |
-| Casos de creación y consulta | Los endpoints [citaRoutes.js](routes/citaRoutes.js) se conectan con [citaController.js](controllers/citaController.js). |
-| Modelo y persistencia | [Cita.js](models/Cita.js) define tipos, requisitos y timestamps que se almacenan mediante MongoDB/Mongoose. |
-| Interfaz CRUD | [public/app.js](public/app.js) consume POST, GET, PUT y DELETE sin exponer datos mediante HTML dinámico inseguro. |
-| Stand-alone | [Cliente.java](style-luna-azul-java/Cliente.java) y [ClienteDAO.java](style-luna-azul-java/ClienteDAO.java) implementan el módulo Java/MySQL correspondiente al proyecto formativo. |
-
-Los diagramas, historias de usuario, casos de uso y prototipos aportados por el equipo deben conservarse junto a este README.
-Si no forman parte del repositorio, su ausencia impide demostrar trazabilidad documental completa.
 
 ## Verificación
 
 ```powershell
 npm run check
 npm test
+npm run build
 ```
-
-La entrega final debe excluir `node_modules/`, archivos `.env`, archivos `.class`, archivos temporales y ZIP/RAR internos.

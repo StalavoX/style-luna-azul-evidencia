@@ -1,6 +1,7 @@
 ================================================================================
-EVIDENCIA DE APRENDIZAJE: GA7-220501096-AA3-EV01
-Codificación de módulos del software stand-alone, web y móvil
+EVIDENCIAS DE APRENDIZAJE:
+- GA7-220501096-AA3-EV01: Codificación de módulos del software stand-alone, web y móvil
+- GA7-220501096-AA4-EV03: Componente front-end del proyecto formativo y proyectos de clase
 Programa: Análisis y Desarrollo de Software (ADSO) - SENA
 Proyecto: Sistema "Style Luna Azul"
 ================================================================================
@@ -10,14 +11,14 @@ ENLACES A LOS REPOSITORIOS DE CONTROL DE VERSIONES (GIT / GITHUB):
 1. MÓDULO STAND-ALONE (Java + MySQL):
    https://github.com/MrJullios/style-luna-azul-java.git
 
-2. MÓDULO WEB (Node.js + Express + MongoDB + Tailwind CSS):
+2. MÓDULO WEB BACKEND (Node.js + Express + MongoDB):
    https://github.com/MrJullios/style-luna-azul-web.git
 
-3. REPOSITORIO UNIFICADO DE LA EVIDENCIA:
+3. REPOSITORIO UNIFICADO (BACKEND + FRONT-END REACT JS - AA3-EV01 / AA4-EV03):
    https://github.com/StalavoX/style-luna-azul-evidencia
 
 --------------------------------------------------------------------------------
 INSTRUCCIONES DE ENTREGA:
-- Verifique que ambos repositorios cuenten con visibilidad pública en GitHub.
-- Cada módulo contiene su respectiva arquitectura (Desktop en Java y Web en Node.js).
+- Verifique que los repositorios cuenten con visibilidad pública en GitHub.
+- Antes de comprimir el entregable final, excluya node_modules/, dist/ y .env.
 ================================================================================

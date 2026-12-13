@@ -1,13 +1,16 @@
 {
   "name": "style-luna-azul-web",
   "version": "1.0.0",
-  "description": "Módulo web de gestión de citas para Style Luna Azul - Evidencia GA7-220501096-AA3-EV01 del programa ADSO SENA",
+  "description": "Módulo web y componente Front-End en React JS para Style Luna Azul - Evidencias GA7-220501096-AA3-EV01 y GA7-220501096-AA4-EV03 (ADSO SENA)",
   "main": "app.js",
   "scripts": {
     "start": "node app.js",
-    "dev": "nodemon app.js",
+    "dev": "vite",
+    "dev:server": "nodemon app.js",
+    "build": "vite build",
+    "preview": "vite preview",
     "test": "node --test",
-    "check": "node --check app.js && node --check public/app.js"
+    "check": "node --check app.js && node --check controllers/citaController.js && node --check controllers/clienteController.js"
   },
   "keywords": [
     "sena",
@@ -25,9 +28,15 @@
     "dotenv": "^16.4.5",
     "express": "^4.19.2",
     "mongoose": "^8.5.1",
-    "morgan": "^1.10.0"
+    "morgan": "^1.10.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "nodemon": "^3.1.4"
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-react": "^6.3.1",
+    "nodemon": "^3.1.4",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.2"
   }
 }
